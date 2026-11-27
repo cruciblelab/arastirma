@@ -25,6 +25,7 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T11 | 05_sapka_capraz noel şapkası (çapraz) | 747 sn. BAŞARISIZ AÇI: öndekiyle neredeyse aynı kompozisyon. Aynı tohum (7) + benzer istem = aynı görüntü. Açıyı yazıyla istemek güvenilir değil; farklı tohum ya da 3B yol gerekli |
 | T12 | 06_cam_celengi çam çelengi şeridi | 820 sn. İğne yaprak, kozalak, yemiş ve küçük ışıklar gerçekçi. Uçlar sivri: uzun kenarda orta kısım tekrar eden parça, uçlar başlangıç/bitiş parçası olarak kullanılmalı |
 | T13 | 07_kar_seridi kar şeridi | 805 sn. Doku, mavi gölge, parıltı gerçekçi; kenardan kenara uzandığı için tekrarlı döşemeye uygun. Altta ince metal pervaz görünüyor, kesmede kırpılacak. Lacivert zemin kolay ayrılır |
+| T14 | 08_sapka_yan noel şapkası (yandan) | 731 sn. BAŞARISIZ AÇI (doğrulandı): üç şapka da aynı kompozisyon. Sonuç: yön gerektiren nesnelerde açı istemle değil, farklı tohum + başka istem ya da 3B modelle sağlanmalı |
 
 ## Yöntem
 
@@ -41,3 +42,4 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | Noel şapkası (çapraz) | [nesneler/ham/05_sapka_capraz.png](nesneler/ham/05_sapka_capraz.png) |
 | Çam çelengi şeridi | [nesneler/ham/06_cam_celengi.png](nesneler/ham/06_cam_celengi.png) |
 | Kar şeridi | [nesneler/ham/07_kar_seridi.png](nesneler/ham/07_kar_seridi.png) |
+| Noel şapkası (yandan) | [nesneler/ham/08_sapka_yan.png](nesneler/ham/08_sapka_yan.png) |
