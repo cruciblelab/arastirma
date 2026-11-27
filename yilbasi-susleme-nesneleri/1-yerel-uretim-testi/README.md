@@ -22,6 +22,7 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T8 | 02 süs topu (beyaz zemin) | 748 sn. Parlak kırmızı küre, altın kapak; gölgesiz zemin kesmeye uygun |
 | T9 | 03_hediye hediye kutusu | 729 sn. Dokulu kırmızı kâğıt, saten altın kurdele, çapraz açı; gerçekçi |
 | T10 | 04_sapka_on noel şapkası (önden) | 757 sn. Kadife doku ve kürk çok gerçekçi. Risk: beyaz kürk beyaz zeminde; arka plan silmede kenar kaybı olabilir |
+| T11 | 05_sapka_capraz noel şapkası (çapraz) | 747 sn. BAŞARISIZ AÇI: öndekiyle neredeyse aynı kompozisyon. Aynı tohum (7) + benzer istem = aynı görüntü. Açıyı yazıyla istemek güvenilir değil; farklı tohum ya da 3B yol gerekli |
 
 ## Yöntem
 
@@ -35,3 +36,4 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | Süs topu | [nesneler/ham/02_sus_topu.png](nesneler/ham/02_sus_topu.png) |
 | Hediye kutusu | [nesneler/ham/03_hediye.png](nesneler/ham/03_hediye.png) |
 | Noel şapkası (önden) | [nesneler/ham/04_sapka_on.png](nesneler/ham/04_sapka_on.png) |
+| Noel şapkası (çapraz) | [nesneler/ham/05_sapka_capraz.png](nesneler/ham/05_sapka_capraz.png) |
