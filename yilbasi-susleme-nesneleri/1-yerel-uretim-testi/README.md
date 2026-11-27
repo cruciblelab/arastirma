@@ -26,6 +26,9 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T12 | 06_cam_celengi çam çelengi şeridi | 820 sn. İğne yaprak, kozalak, yemiş ve küçük ışıklar gerçekçi. Uçlar sivri: uzun kenarda orta kısım tekrar eden parça, uçlar başlangıç/bitiş parçası olarak kullanılmalı |
 | T13 | 07_kar_seridi kar şeridi | 805 sn. Doku, mavi gölge, parıltı gerçekçi; kenardan kenara uzandığı için tekrarlı döşemeye uygun. Altta ince metal pervaz görünüyor, kesmede kırpılacak. Lacivert zemin kolay ayrılır |
 | T14 | 08_sapka_yan noel şapkası (yandan) | 731 sn. BAŞARISIZ AÇI (doğrulandı): üç şapka da aynı kompozisyon. Sonuç: yön gerektiren nesnelerde açı istemle değil, farklı tohum + başka istem ya da 3B modelle sağlanmalı |
+| T15 | Arka plan silme: rembg isnet-general-use (+ alpha matting) | Ampul, süs topu, hediye temiz. BAŞARISIZ: şapka ponponları kayboldu ya da gri hayalet oldu (beyaz kürk beyaz zeminde); çelengin çoğu yarı saydam kaldı |
+| T16 | Arka plan silme: BiRefNet (birefnet-general) | 8/8 temiz: ponponlar ve çelengin tamamı korundu, gölge kalmadı. ~4 GB bellek; art arda çalıştırınca bellek taştı, her nesne ayrı süreçte kesilince sorun çözüldü. Beyaza uzaklık renk anahtarı çelengi korudu ama gölgeyi gri hale olarak bıraktı |
+| T17 | Kar: lacivert renk anahtarı + koyu-gri piksel silme | Pervaz silindi. Küçük kusur: üst kenarda çok ince soluk çizgi |
 
 ## Yöntem
 
@@ -33,13 +36,15 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 
 ## Nesneler
 
-| Nesne | Dosya |
-|---|---|
-| Işık ampulü | [nesneler/ham/01_ampul.png](nesneler/ham/01_ampul.png) |
-| Süs topu | [nesneler/ham/02_sus_topu.png](nesneler/ham/02_sus_topu.png) |
-| Hediye kutusu | [nesneler/ham/03_hediye.png](nesneler/ham/03_hediye.png) |
-| Noel şapkası (önden) | [nesneler/ham/04_sapka_on.png](nesneler/ham/04_sapka_on.png) |
-| Noel şapkası (çapraz) | [nesneler/ham/05_sapka_capraz.png](nesneler/ham/05_sapka_capraz.png) |
-| Çam çelengi şeridi | [nesneler/ham/06_cam_celengi.png](nesneler/ham/06_cam_celengi.png) |
-| Kar şeridi | [nesneler/ham/07_kar_seridi.png](nesneler/ham/07_kar_seridi.png) |
-| Noel şapkası (yandan) | [nesneler/ham/08_sapka_yan.png](nesneler/ham/08_sapka_yan.png) |
+Şeffaf (arka planı silinmiş) sürümler `nesneler/seffaf/` klasöründe; kontrol tablosu: [nesneler/onizleme.png](nesneler/onizleme.png).
+
+| Nesne | Ham | Şeffaf |
+|---|---|---|
+| Işık ampulü | [ham](nesneler/ham/01_ampul.png) | [şeffaf](nesneler/seffaf/01_ampul.png) |
+| Süs topu | [ham](nesneler/ham/02_sus_topu.png) | [şeffaf](nesneler/seffaf/02_sus_topu.png) |
+| Hediye kutusu | [ham](nesneler/ham/03_hediye.png) | [şeffaf](nesneler/seffaf/03_hediye.png) |
+| Noel şapkası (önden) | [ham](nesneler/ham/04_sapka_on.png) | [şeffaf](nesneler/seffaf/04_sapka_on.png) |
+| Noel şapkası (çapraz) | [ham](nesneler/ham/05_sapka_capraz.png) | [şeffaf](nesneler/seffaf/05_sapka_capraz.png) |
+| Çam çelengi şeridi | [ham](nesneler/ham/06_cam_celengi.png) | [şeffaf](nesneler/seffaf/06_cam_celengi.png) |
+| Kar şeridi | [ham](nesneler/ham/07_kar_seridi.png) | [şeffaf](nesneler/seffaf/07_kar_seridi.png) |
+| Noel şapkası (yandan) | [ham](nesneler/ham/08_sapka_yan.png) | [şeffaf](nesneler/seffaf/08_sapka_yan.png) |
