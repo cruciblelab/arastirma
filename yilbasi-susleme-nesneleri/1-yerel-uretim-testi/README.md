@@ -21,6 +21,7 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T7 | 01 ışık ampulü (siyah zemin) | 786 sn. Filament, cam yansıması, yeşil duy gerçekçi |
 | T8 | 02 süs topu (beyaz zemin) | 748 sn. Parlak kırmızı küre, altın kapak; gölgesiz zemin kesmeye uygun |
 | T9 | 03_hediye hediye kutusu | 729 sn. Dokulu kırmızı kâğıt, saten altın kurdele, çapraz açı; gerçekçi |
+| T10 | 04_sapka_on noel şapkası (önden) | 757 sn. Kadife doku ve kürk çok gerçekçi. Risk: beyaz kürk beyaz zeminde; arka plan silmede kenar kaybı olabilir |
 
 ## Yöntem
 
@@ -33,3 +34,4 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | Işık ampulü | [nesneler/ham/01_ampul.png](nesneler/ham/01_ampul.png) |
 | Süs topu | [nesneler/ham/02_sus_topu.png](nesneler/ham/02_sus_topu.png) |
 | Hediye kutusu | [nesneler/ham/03_hediye.png](nesneler/ham/03_hediye.png) |
+| Noel şapkası (önden) | [nesneler/ham/04_sapka_on.png](nesneler/ham/04_sapka_on.png) |
