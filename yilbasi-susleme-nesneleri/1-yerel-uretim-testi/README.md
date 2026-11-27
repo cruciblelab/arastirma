@@ -20,6 +20,7 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T6 | Aynı model, 512 px + flash attention | Adım başına ~92 sn; 8 adım ≈ 12,5-13 dk. Kabul edildi |
 | T7 | 01 ışık ampulü (siyah zemin) | 786 sn. Filament, cam yansıması, yeşil duy gerçekçi |
 | T8 | 02 süs topu (beyaz zemin) | 748 sn. Parlak kırmızı küre, altın kapak; gölgesiz zemin kesmeye uygun |
+| T9 | 03_hediye hediye kutusu | 729 sn. Dokulu kırmızı kâğıt, saten altın kurdele, çapraz açı; gerçekçi |
 
 ## Yöntem
 
@@ -31,3 +32,4 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 |---|---|
 | Işık ampulü | [nesneler/ham/01_ampul.png](nesneler/ham/01_ampul.png) |
 | Süs topu | [nesneler/ham/02_sus_topu.png](nesneler/ham/02_sus_topu.png) |
+| Hediye kutusu | [nesneler/ham/03_hediye.png](nesneler/ham/03_hediye.png) |
