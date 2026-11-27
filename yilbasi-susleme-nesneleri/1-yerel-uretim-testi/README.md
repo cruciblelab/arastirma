@@ -1,0 +1,33 @@
+# Yılbaşı süsleme nesneleri · 1 · Yerel üretim testi
+
+**Sürüm:** 1 · **Durum:** taslak · **Tarih:** 2026-11-27
+
+> Bu rapor tıbbi tavsiye değildir; sağlıkla ilgisi yoktur. Üretim sürdüğü için taslaktır; bütün nesneler bitince bölümler tamamlanıp yayınlanacak.
+
+## Soru ve kapsam
+
+Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planlı süs nesneleri ücretsiz nasıl üretilir? Ölçülenler: hangi araç kullanılabildi, nesne başına süre, gözle kalite. Kapsam dışı: uygulamanın kendisi, canlı kamera (AR) modu, ticari lisans incelemesi.
+
+## Test günlüğü (kısa notlar)
+
+| # | Deneme | Sonuç |
+|---|---|---|
+| T1 | Kodla çizilmiş süsler (prototip v1-v3, `prototip/susle.py`) | Yer seçimi kısmen doğru, görünüş yapay; fotoğrafı karartmak kasvetli yaptı. Kullanıcı beğenmedi |
+| T2 | Canva görsel üretimi (fotoğraf düzenleme) | Bina süslendi ama sahne gece + karlıya çevrildi; tek nesne istenince sahne üretti. 3 görselde kredi bitti, arka plan silme ücretli (Pro) |
+| T3 | Hugging Face bağdaştırıcısı | Space çalıştırma bağdaştırıcıda kapalı (`gradio=none`); anonim GPU kotası dolu |
+| T4 | Meshy (3B ve 2B) | Giriş tamam, 100 kredi görünüyor ama ücretsiz planda API ile görev oluşturma kapalı (HTTP 402). Kredi harcanmadı |
+| T5 | Z-Image-Turbo Q8, 768 px, CPU | Adım başına 437 sn, görsel başına ~1 saat; durduruldu |
+| T6 | Aynı model, 512 px + flash attention | Adım başına ~92 sn; 8 adım ≈ 12,5-13 dk. Kabul edildi |
+| T7 | 01 ışık ampulü (siyah zemin) | 786 sn. Filament, cam yansıması, yeşil duy gerçekçi |
+| T8 | 02 süs topu (beyaz zemin) | 748 sn. Parlak kırmızı küre, altın kapak; gölgesiz zemin kesmeye uygun |
+
+## Yöntem
+
+Çalıştırıcı ve modeller: [uretim/KURULUM.md](uretim/KURULUM.md). İstemler: [uretim/istemler.tsv](uretim/istemler.tsv). Sabit ayarlar: 8 adım, cfg 1.0, tohum 7. Işık ampulü siyah zeminde üretilir (fotoğrafa ekran karışımıyla eklenince siyah kaybolur); kar lacivert, diğerleri beyaz zeminde üretilir ve arka planı silinir.
+
+## Nesneler
+
+| Nesne | Dosya |
+|---|---|
+| Işık ampulü | [nesneler/ham/01_ampul.png](nesneler/ham/01_ampul.png) |
+| Süs topu | [nesneler/ham/02_sus_topu.png](nesneler/ham/02_sus_topu.png) |
