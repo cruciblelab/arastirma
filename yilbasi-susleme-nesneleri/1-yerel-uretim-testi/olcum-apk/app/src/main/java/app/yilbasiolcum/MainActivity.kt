@@ -158,20 +158,26 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun derinlikOlc(resimler: List<Pair<String, Bitmap>>) {
-        yaz("DERİNLİK (Depth Anything V2 Small, int8, 27 MB)")
+        for ((dosya, aciklama) in listOf("derinlik_qdq.onnx" to "QDQ int8, 27 MB", "derinlik_fp16.onnx" to "fp16, 50 MB"))
+            derinlikModelOlc(resimler, dosya, aciklama)
+    }
+
+    private fun derinlikModelOlc(resimler: List<Pair<String, Bitmap>>, dosya: String, aciklama: String) {
+        yaz("DERİNLİK ($aciklama)")
         val env = OrtEnvironment.getEnvironment()
-        val model = assets.open("derinlik.onnx").use { it.readBytes() }
-        for (tur in listOf("CPU 4 iş parçacığı", "NNAPI (yapay zekâ hızlandırıcı)")) {
+        val model = assets.open(dosya).use { it.readBytes() }
+        for (tur in listOf("CPU 4 iş parçacığı", "XNNPACK", "NNAPI (yapay zekâ hızlandırıcı)")) {
             try {
                 val ops = OrtSession.SessionOptions().apply {
-                    setIntraOpNumThreads(4)
+                    setIntraOpNumThreads(if (tur == "XNNPACK") 1 else 4)
                     if (tur.startsWith("NNAPI")) addNnapi()
+                    if (tur == "XNNPACK") addXnnpack(mapOf("intra_op_num_threads" to "4"))
                 }
                 var oturum: OrtSession? = null
                 val y = SystemClock.elapsedRealtime()
                 oturum = env.createSession(model, ops)
                 yaz("  [$tur] model yükleme ${SystemClock.elapsedRealtime() - y} ms")
-                for ((ad, b) in resimler) for (h in listOf(364, 518)) {
+                for ((ad, b) in resimler) for (h in listOf(364)) {
                     val girdi = derinlikGirdi(b, h)
                     val s = olc { oturum.run(mapOf("pixel_values" to girdi)).close() }
                     satir("$ad ${h}px", s)
@@ -196,8 +202,8 @@ class MainActivity : ComponentActivity() {
             yaz("MEDIAPIPE [$tur]")
             adim("Gemi/insan bölütleme (DeepLab)", mp) {
                 ImageSegmenter.createFromOptions(this, ImageSegmenter.ImageSegmenterOptions.builder()
-                    .setBaseOptions(taban("bolut.tflite", gpu)).setRunningMode(RunningMode.IMAGE)
-                    .setOutputCategoryMask(true).setOutputConfidenceMasks(false).build()).let { s -> { i: MPImage -> s.segment(i); Unit } to { s.close() } }
+                    .setBaseOptions(taban("bolut.tflite", gpu)).setRunningMode(RunningMode.VIDEO)
+                    .setOutputCategoryMask(true).setOutputConfidenceMasks(false).build()).let { s -> { i: MPImage -> s.segmentForVideo(i, zaman()); Unit } to { s.close() } }
             }
             adim("Vücut pozu (başları bulma)", mp) {
                 PoseLandmarker.createFromOptions(this, PoseLandmarker.PoseLandmarkerOptions.builder()
@@ -212,13 +218,16 @@ class MainActivity : ComponentActivity() {
             }
             adim("Saç bölütleme", mp) {
                 ImageSegmenter.createFromOptions(this, ImageSegmenter.ImageSegmenterOptions.builder()
-                    .setBaseOptions(taban("sac.tflite", gpu)).setRunningMode(RunningMode.IMAGE)
+                    .setBaseOptions(taban("sac.tflite", gpu)).setRunningMode(RunningMode.VIDEO)
                     .setOutputCategoryMask(true).setOutputConfidenceMasks(false).build())
-                    .let { s -> { i: MPImage -> s.segment(i); Unit } to { s.close() } }
+                    .let { s -> { i: MPImage -> s.segmentForVideo(i, zaman()); Unit } to { s.close() } }
             }
             yaz("")
         }
     }
+
+    private var zamanSayaci = 0L
+    private fun zaman(): Long { zamanSayaci += 33; return zamanSayaci }
 
     private fun adim(ad: String, mp: List<Pair<String, MPImage>>, kur: () -> Pair<(MPImage) -> Unit, () -> Unit>) {
         try {
