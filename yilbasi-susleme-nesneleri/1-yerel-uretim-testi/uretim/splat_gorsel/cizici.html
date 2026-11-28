@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Splat çizici</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="tuval" width="768" height="768"></canvas>
+<script>
+// 3B Gaussian splat çizici (WebGL2). Her Gaussian ekrana EWA izdüşümüyle elips olarak düşer,
+// uzaktan yakına sıralanıp ön-çarpılmış saydamlıkla birleştirilir. Arka plan şeffaftır.
+// window.ciz(azimut, yukseklik, gorusAcisi) -> PNG dataURL. Veri: hazirla.py çıktısı (13 float/Gaussian).
+const tuval = document.getElementById('tuval');
+const gl = tuval.getContext('webgl2', {alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false});
+const W = tuval.width, H = tuval.height;
+
+const vs = `#version 300 es
+precision highp float;
+layout(location=0) in vec2 kose;
+layout(location=1) in vec3 merkez;
+layout(location=2) in vec4 renk;
+layout(location=3) in vec3 kovA;   // s00 s01 s02
+layout(location=4) in vec3 kovB;   // s11 s12 s22
+uniform vec3 kamera, sag, asagi, ileri;
+uniform vec2 odak, boyut;
+out vec4 vRenk; out vec2 vKose;
+void main(){
+  vec3 d = merkez - kamera;
+  float X = dot(d, sag), Y = dot(d, asagi), Z = dot(d, ileri);
+  if (Z < 0.05) { gl_Position = vec4(0,0,2,1); return; }
+  mat3 S = mat3(kovA.x, kovA.y, kovA.z,  kovA.y, kovB.x, kovB.y,  kovA.z, kovB.y, kovB.z);
+  vec3 t1 = (odak.x / Z) * sag - (odak.x * X / (Z * Z)) * ileri;
+  vec3 t2 = (odak.y / Z) * asagi - (odak.y * Y / (Z * Z)) * ileri;
+  float a = dot(t1, S * t1) + 0.3, b = dot(t1, S * t2), c = dot(t2, S * t2) + 0.3;
+  float orta = 0.5 * (a + c), yar = length(vec2(0.5 * (a - c), b));
+  float l1 = orta + yar, l2 = max(orta - yar, 0.1);
+  vec2 yon = normalize(vec2(b, l1 - a) + vec2(1e-6, 0.0));
+  vec2 buyuk = min(sqrt(2.0 * l1), 1024.0) * yon;
+  vec2 kucuk = min(sqrt(2.0 * l2), 1024.0) * vec2(yon.y, -yon.x);
+  vec2 piksel = vec2(odak.x * X / Z, odak.y * Y / Z) + 0.5 * boyut + kose.x * buyuk + kose.y * kucuk;
+  gl_Position = vec4(piksel.x / boyut.x * 2.0 - 1.0, 1.0 - piksel.y / boyut.y * 2.0, 0.0, 1.0);
+  vRenk = renk; vKose = kose;
+}`;
+const fs = `#version 300 es
+precision highp float;
+in vec4 vRenk; in vec2 vKose; out vec4 cikis;
+void main(){
+  float A = -dot(vKose, vKose);
+  if (A < -4.0) discard;
+  float B = exp(A) * vRenk.a;
+  if (B < 1.0 / 255.0) discard;
+  cikis = vec4(vRenk.rgb * B, B);
+}`;
+function derle(tur, kaynak){ const s = gl.createShader(tur); gl.shaderSource(s, kaynak); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, derle(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, derle(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const u = n => gl.getUniformLocation(prog, n);
+
+const kaseTampon = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, kaseTampon);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-2,-2, 2,-2, -2,2, 2,2]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+const veriTampon = gl.createBuffer();
+let veri = null, sirali = null, N = 0;
+
+async function yukle(adres){
+  const tampon = await (await fetch(adres)).arrayBuffer();
+  veri = new Float32Array(tampon); N = veri.length / 13; sirali = new Float32Array(veri.length);
+  gl.bindBuffer(gl.ARRAY_BUFFER, veriTampon);
+  gl.bufferData(gl.ARRAY_BUFFER, sirali.byteLength, gl.DYNAMIC_DRAW);
+  const adim = 13 * 4;
+  [[1,3,0],[2,4,3],[3,3,7],[4,3,10]].forEach(([yer, sayi, ofset]) => {
+    gl.enableVertexAttribArray(yer); gl.vertexAttribPointer(yer, sayi, gl.FLOAT, false, adim, ofset * 4);
+    gl.vertexAttribDivisor(yer, 1);
+  });
+  return N;
+}
+
+window.ciz = function(azimut, yukseklik, gorus = 30){
+  const a = azimut * Math.PI / 180, e = yukseklik * Math.PI / 180, f = gorus * Math.PI / 180;
+  const uzak = 1.12 / Math.sin(f / 2);
+  const kam = [uzak * Math.cos(e) * Math.sin(a), uzak * Math.sin(e), uzak * Math.cos(e) * Math.cos(a)];
+  const L = Math.hypot(...kam), ileri = kam.map(v => -v / L);
+  // sag = ileri x yukari(0,1,0); asagi = ileri x sag
+  let sag = [-ileri[2], 0, ileri[0]]; const ls = Math.hypot(...sag) || 1; sag = sag.map(v => v / ls);
+  const asagi = [ileri[1]*sag[2]-ileri[2]*sag[1], ileri[2]*sag[0]-ileri[0]*sag[2], ileri[0]*sag[1]-ileri[1]*sag[0]];
+  // Uzaktan yakına sırala
+  const derin = new Float32Array(N), sira = new Uint32Array(N);
+  for (let i = 0; i < N; i++){ const o = i * 13;
+    derin[i] = (veri[o]-kam[0])*ileri[0] + (veri[o+1]-kam[1])*ileri[1] + (veri[o+2]-kam[2])*ileri[2]; sira[i] = i; }
+  sira.sort((x, y) => derin[y] - derin[x]);
+  for (let k = 0; k < N; k++) sirali.set(veri.subarray(sira[k] * 13, sira[k] * 13 + 13), k * 13);
+  gl.bindBuffer(gl.ARRAY_BUFFER, veriTampon); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sirali);
+  const odak = H / (2 * Math.tan(f / 2));
+  gl.uniform3fv(u('kamera'), kam); gl.uniform3fv(u('sag'), sag); gl.uniform3fv(u('asagi'), asagi); gl.uniform3fv(u('ileri'), ileri);
+  gl.uniform2f(u('odak'), odak, odak); gl.uniform2f(u('boyut'), W, H);
+  gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, N);
+  gl.finish();
+  return tuval.toDataURL('image/png');
+};
+window.hazir = yukle(new URLSearchParams(location.search).get('veri'));
+</script>
+</body>
+</html>

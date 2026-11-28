@@ -44,6 +44,7 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T30 | Idol: hediye kutusu, yatık şapka (04), dik şapka (09); 131 bin Gaussian | 15-18 sn/nesne. Kutu gerçek küp, kurdele 4 yüzde, fiyonk üstte. Yatık şapka (Zero123++'ta ponponu çoğaltan) Idol'da tutarlı. Görüntülerdeki beyaz benek ve arkadan sızan kurdele büyük ihtimalle bizim kaba işlemci çizicimizin (`splat_ciz.py`: saydamlık birleştirmesiz nokta çizimi) kusuru; kesin ayırmak için gerçek splat çizici gerekli |
 | T31 | Idol splat'leri gerçek görüntüleyicide (SuperSplat, telefonda Chrome) | Kullanıcı 2 dosyayı açtı. Şapka ve kutu her açıdan gerçekçi: kadife, kürk, fiyonk hacimli; kutunun görülmeyen altında kurdele doğru biçimde çaprazlanıyor, şapkanın ağzı açık ve içi kırmızı. Kusurlar küçük: kadifede kaynaktan gelen koyu lekeler, alttan yassı ponpon, yakında kurdelede koyu noktacıklar ("tepeden incelen fiyonk" iddiası T32'de yanlış çıktı). Kullanıcı yorumu: kadifedeki koyu lekeler doğallık veriyor, kalsın. Bizim `splat_ciz.py` görüntülerindeki benek ve sızmaların çoğu çizicinin kusuruymuş. SONUÇ: Idol çıktısı uygulamada kullanılabilir kalitede |
 | T32 | Düzeltme: "tepeden fiyonk inceliyor" iddiası | Kullanıcı karşılaştırma istedi. Kutu tam tepeden ve tam alttan çizildi: tepeden fiyonk dolgun, 4 halka tam. "İnce" sanılan ekran görüntüleri kutunun ALT yüzüymüş (kurdele çaprazı, kenardan arkadaki fiyonğun ucu görünüyor). İddia yanlıştı; kutuda bu kusur yok. Ders: tek ekran görüntüsünden yön çıkarmadan önce bilinen eksenle karşılaştırma yapılmalı |
+| T33 | Gerçek splat çizicisi: kendi WebGL2 kodumuz (`uretim/splat_gorsel/`), ekransız Chromium (SwiftShader) | EWA izdüşümü + uzaktan yakına saydamlık birleştirme. Benekler kayboldu, SuperSplat kalitesi; kare başına ~2,3 sn. 4 nesne × 24 açı (15°) × 2 yükseklik (0°, 20°) = 192 şeffaf görsel, 7,5 dk. Her nesne bütün açılarda ortak kutuyla kırpıldı (aynı ölçek/konum), WebP (saydam, Android'de doğrudan): toplam 9,5 MB |
 
 ## Yöntem
 
@@ -115,3 +116,13 @@ Gerçek splat görüntüleyicide (SuperSplat) ekran görüntüleri:
 | ![](idol/supersplat_sapka_capraz.jpg) | ![](idol/supersplat_sapka_yan.jpg) | ![](idol/supersplat_hediye_on.jpg) | ![](idol/supersplat_hediye_capraz.jpg) |
 
 T32 kontrolü: [ekran görüntüsü karşılaştırması](idol/supersplat_fiyonk_karsilastirma.jpg) ve bilinen eksenle [göz hizası / tam tepeden / tam alttan](idol/hediye_tepe_alt_kontrol.jpg) (kaba çizicide alttan görünümde fiyonk sızıyor; bu çizici kusuru).
+
+## Açı setleri (uygulamada kullanılacak)
+
+`nesneler/acilar/<nesne>/azAAA_yYY.webp`: azimut 0-345° (15° adım), yükseklik 0° ve 20°. Kontrol tabloları (üst satır göz hizası, alt satır 20° yukarıdan):
+
+![Dik şapka](nesneler/acilar/10_sapka_45_v2_tablo.jpg)
+
+![Hediye kutusu](nesneler/acilar/03_hediye_tablo.jpg)
+
+Diğerleri: [yatık şapka](nesneler/acilar/04_sapka_on_tablo.jpg), [dik şapka 09](nesneler/acilar/09_sapka_yan_v2_tablo.jpg).
