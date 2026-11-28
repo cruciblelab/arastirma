@@ -39,6 +39,9 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T25 | Zero123++ v1.2 (CPU, 36 adım), yatık şapkadan 6 açı | 630 sn üretim (adım ~16 sn; tahmin 30-60 dk idi). Stil tutarlı ama bazı görünüşlerde 2-3 ponpon; şapka sönük. Oyma: topak şekil, beyaz lekeler; TripoSR'den kötü |
 | T26 | Zero123++, dik şapkadan (10) 6 açı | 695 sn. BAŞARILI: tek ponpon, dönüşle mantıklı yer değiştiriyor, kürk bant her açıda tam halka. Ders: model dik, ortalanmış nesneyle iyi çalışıyor |
 | T27 | T26'nın 6 görünüşünden oyma | Şekil tanınır şapka; renk kötü: kırmızı kürke taşıyor, yamalı ve pikselli (128 ızgara, birkaç piksel hizalama hatası, tek görünüşten renk). SONUÇ: fotoğraf modu için 3B gereksiz; Zero123++'ın 6 görünüşü + orijinal = aynı şapkanın 7 açısı, kafa açısına en yakını seçilir. 3B yalnız canlı AR için; orada GPU'lu yeniden kurma (ör. InstantMesh) gerekli |
+| T28 | Daha iyi 3B modeller araştırması (Hugging Face, Kasım 2026) | Güçlü açık modeller hepsi GPU istiyor: TRELLIS.2-4B (MIT, ≥24 GB), Idol (Apache 2.0, 7,2 GB, Gaussian splat), Hunyuan3D-2.1 (özel lisans). Bu makinede çalışmaz; Space'leri uzaktan çağırma yolu seçildi. Bağdaştırıcı bu oturumda hâlâ `gradio=none`; Space doğrudan Gradio istemcisiyle çağrıldı. Anonim kota dolu; hesap anahtarı Space adresine ağ katmanında eklendi |
+| T29 | Idol, dik şapkadan (10) 3B splat (524 bin Gaussian) | **19 sn.** BAŞARILI: 8 açıda aynı şapka, tek ponpon dönüşle doğru yer değiştiriyor, kürk bant tam halka, arkada da kadife doku. TripoSR, Zero123++ ve oymadan açık farkla iyi |
+| T30 | Idol: hediye kutusu, yatık şapka (04), dik şapka (09); 131 bin Gaussian | 15-18 sn/nesne. Kutu gerçek küp, kurdele 4 yüzde, fiyonk üstte. Yatık şapka (Zero123++'ta ponponu çoğaltan) Idol'da tutarlı. Görüntülerdeki beyaz benek ve arkadan sızan kurdele büyük ihtimalle bizim kaba işlemci çizicimizin (`splat_ciz.py`: saydamlık birleştirmesiz nokta çizimi) kusuru; kesin ayırmak için gerçek splat çizici gerekli |
 
 ## Yöntem
 
@@ -90,3 +93,15 @@ Bu 6 görünüşten oyulan model, göz hizasında 8 açı:
 ![Dik şapka oyma](coklu-aci/sapka_dik/oyma_acilar_y0.png)
 
 Karşılaştırma için yatık şapka (çoğalan ponponlar): [ızgara](coklu-aci/sapka_yatik/izgara.png), [oyma](coklu-aci/sapka_yatik/oyma_acilar_y0.png). 6 açılı sentetik doğrulama: [uc-boyut/oyma_dogrulama6.png](uc-boyut/oyma_dogrulama6.png) (üst: gerçek, alt: oyulan; 0°, 45°, 90°, 180°).
+
+## 3B: Idol (Gaussian splat)
+
+Kaba işlemci çizicisiyle (`uretim/splat_ciz.py`) 8 açı, göz hizası. Dik şapka:
+
+![Idol dik şapka](idol/10_sapka_45_v2_y0.png)
+
+Hediye kutusu (25° yukarıdan):
+
+![Idol hediye](idol/03_hediye_y25.png)
+
+Yatık şapka: [idol/04_sapka_on_y0.png](idol/04_sapka_on_y0.png) · Dik şapka 09: [idol/09_sapka_yan_v2_y0.png](idol/09_sapka_yan_v2_y0.png). Model dosyaları (.ply, standart 3DGS, 131 bin Gaussian): `idol/` klasöründe; herhangi bir 3DGS görüntüleyicide açılabilir.

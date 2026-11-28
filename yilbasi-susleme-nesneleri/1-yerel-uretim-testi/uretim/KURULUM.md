@@ -50,3 +50,12 @@ def marching_cubes(level, threshold):
 Python 3.11 sanal ortamı: `torch==2.5.1` + `torchvision==0.20.1` (CPU), `diffusers==0.20.2`, `transformers==4.35.0`, `huggingface_hub==0.17.3` (tokenizers 0.14 sınırı).
 Çalıştırma: `python coklu_aci.py <pipeline.py_klasoru> <seffaf.png> <cikti> 36`. Gri zemini silmek: `python gri_kes.py <görüntüler>`.
 Oyma: `python oyma_3b.py <cikti> 30:20:a.png 90:-10:b.png 150:20:c.png 210:-10:d.png 270:20:e.png 330:-10:f.png`.
+
+## 3B: Idol (Gaussian splat)
+
+| Parça | Kaynak | Lisans |
+|---|---|---|
+| Model + Space | [speridlabs/idol](https://huggingface.co/speridlabs/idol), Space [speridlabs/idol](https://huggingface.co/spaces/speridlabs/idol) | Apache 2.0 |
+
+Space ZeroGPU ile çalışır (nesne başına 15-19 sn). Anonim kota paylaşılan IP'de çabuk doldu; hesap kotası için `speridlabs-idol.hf.space` isteklerine Hugging Face okuma anahtarı eklendi (anahtar depoda ya da kodda yok).
+Çalıştırma: `python idol_calistir.py <cikti> <gorsel.png> ...`. Görüntü: `python splat_ciz.py <model.ply> <onek> -y` (Idol çıktısında yukarı ekseni -y). Gerekli paketler: `gradio_client`, `plyfile`, `numpy`, `Pillow`.
