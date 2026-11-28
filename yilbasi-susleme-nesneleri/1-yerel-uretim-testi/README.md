@@ -42,6 +42,7 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T28 | Daha iyi 3B modeller araştırması (Hugging Face, Kasım 2026) | Güçlü açık modeller hepsi GPU istiyor: TRELLIS.2-4B (MIT, ≥24 GB), Idol (Apache 2.0, 7,2 GB, Gaussian splat), Hunyuan3D-2.1 (özel lisans). Bu makinede çalışmaz; Space'leri uzaktan çağırma yolu seçildi. Bağdaştırıcı bu oturumda hâlâ `gradio=none`; Space doğrudan Gradio istemcisiyle çağrıldı. Anonim kota dolu; hesap anahtarı Space adresine ağ katmanında eklendi |
 | T29 | Idol, dik şapkadan (10) 3B splat (524 bin Gaussian) | **19 sn.** BAŞARILI: 8 açıda aynı şapka, tek ponpon dönüşle doğru yer değiştiriyor, kürk bant tam halka, arkada da kadife doku. TripoSR, Zero123++ ve oymadan açık farkla iyi |
 | T30 | Idol: hediye kutusu, yatık şapka (04), dik şapka (09); 131 bin Gaussian | 15-18 sn/nesne. Kutu gerçek küp, kurdele 4 yüzde, fiyonk üstte. Yatık şapka (Zero123++'ta ponponu çoğaltan) Idol'da tutarlı. Görüntülerdeki beyaz benek ve arkadan sızan kurdele büyük ihtimalle bizim kaba işlemci çizicimizin (`splat_ciz.py`: saydamlık birleştirmesiz nokta çizimi) kusuru; kesin ayırmak için gerçek splat çizici gerekli |
+| T31 | Idol splat'leri gerçek görüntüleyicide (SuperSplat, telefonda Chrome) | Kullanıcı 2 dosyayı açtı. Şapka ve kutu her açıdan gerçekçi: kadife, kürk, fiyonk hacimli; kutunun görülmeyen altında kurdele doğru biçimde çaprazlanıyor, şapkanın ağzı açık ve içi kırmızı. Kusurlar küçük: kadifede kaynaktan gelen koyu lekeler, alttan yassı ponpon, tepeden incelen fiyonk, yakında kurdelede koyu noktacıklar. Bizim `splat_ciz.py` görüntülerindeki benek ve sızmaların çoğu çizicinin kusuruymuş. SONUÇ: Idol çıktısı uygulamada kullanılabilir kalitede |
 
 ## Yöntem
 
@@ -105,3 +106,9 @@ Hediye kutusu (25° yukarıdan):
 ![Idol hediye](idol/03_hediye_y25.png)
 
 Yatık şapka: [idol/04_sapka_on_y0.png](idol/04_sapka_on_y0.png) · Dik şapka 09: [idol/09_sapka_yan_v2_y0.png](idol/09_sapka_yan_v2_y0.png). Model dosyaları (.ply, standart 3DGS, 131 bin Gaussian): `idol/` klasöründe; herhangi bir 3DGS görüntüleyicide açılabilir.
+
+Gerçek splat görüntüleyicide (SuperSplat) ekran görüntüleri:
+
+| Şapka, çapraz | Şapka, yan | Kutu, ön | Kutu, çapraz |
+|---|---|---|---|
+| ![](idol/supersplat_sapka_capraz.jpg) | ![](idol/supersplat_sapka_yan.jpg) | ![](idol/supersplat_hediye_on.jpg) | ![](idol/supersplat_hediye_capraz.jpg) |
