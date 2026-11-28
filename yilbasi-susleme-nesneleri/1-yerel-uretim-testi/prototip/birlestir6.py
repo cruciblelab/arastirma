@@ -115,6 +115,67 @@ def kar_derinlikli(foto, d, rnd, kosegen, adet_carpani=1.0):
     return foto * (1 - k) + np.array([238, 242, 250], np.float32) * k
 
 
+def kenarlar_hizli(img, en_az):
+    """kenarlar() ile aynı iş, ama birleştirme adayları 2°'lik açı kovalarında aranır (±2 kova, 90 kova, uçlar
+    dolanır): her parça tüm kenarlarla değil yalnız benzer açıdakilerle karşılaştırılır."""
+    from collections import defaultdict
+    gri = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    p = cv2.createLineSegmentDetector(cv2.LSD_REFINE_STD).detect(gri)[0]
+    if p is None:
+        return []
+    p = p.reshape(-1, 4).astype(np.float64)
+    u = np.hypot(p[:, 2] - p[:, 0], p[:, 3] - p[:, 1])
+    p, u = p[u > en_az * 0.25], u[u > en_az * 0.25]
+    p = p[np.argsort(-u)]
+    kova = defaultdict(list)
+    birlesik = []
+    AB = math.radians(2)
+    KOVA = 90
+    for x1, y1, x2, y2 in p:
+        a = math.atan2(y2 - y1, x2 - x1)
+        if a < -math.pi / 2:
+            a += math.pi
+        elif a >= math.pi / 2:
+            a -= math.pi
+        ka = int(math.floor(a / AB)) % KOVA
+        tamam = False
+        for da in (-2, -1, 0, 1, 2):
+            for dr in (0,):
+                for i in kova.get((ka + da) % KOVA, ()):
+                    b = birlesik[i]
+                    bx1, by1, bx2, by2, ba = b
+                    d = abs(a - ba)
+                    if min(d, math.pi - d) > math.radians(3):
+                        continue
+                    vx, vy = math.cos(ba), math.sin(ba)
+                    if max(abs((x - bx1) * vy - (y - by1) * vx) for x, y in ((x1, y1), (x2, y2))) > 3.0:
+                        continue
+                    # Kayıtlı kenar yönü açıya göre ters olabilir: izdüşüm aralığı sıralanır
+                    t0 = sorted([0.0, (bx2 - bx1) * vx + (by2 - by1) * vy])
+                    s0 = sorted([(x1 - bx1) * vx + (y1 - by1) * vy, (x2 - bx1) * vx + (y2 - by1) * vy])
+                    if s0[0] > t0[1] + en_az * 0.6 or s0[1] < t0[0] - en_az * 0.6:
+                        continue
+                    lo, hi = min(t0[0], s0[0]), max(t0[1], s0[1])
+                    b[0], b[1], b[2], b[3] = bx1 + lo * vx, by1 + lo * vy, bx1 + hi * vx, by1 + hi * vy
+                    tamam = True
+                    break
+                if tamam:
+                    break
+            if tamam:
+                break
+        if not tamam:
+            kova[ka].append(len(birlesik))
+            birlesik.append([x1, y1, x2, y2, a])
+    sonuc = []
+    for x1, y1, x2, y2, a in birlesik:
+        uu = math.hypot(x2 - x1, y2 - y1)
+        if uu >= en_az:
+            if x1 > x2:
+                x1, y1, x2, y2 = x2, y2, x1, y1
+            sonuc.append((x1, y1, x2, y2, uu, abs(math.degrees(a))))
+    return sorted(sonuc, key=lambda c: -c[4])
+
+
 def sade_mi(gri, x1, y1, x2, y2, kalinlik, esik=0.06):
     """Çelengin örteceği bant sade mi (pencere, yazı gibi ayrıntı yok)."""
     maske = np.zeros_like(gri)
@@ -176,7 +237,7 @@ def susle(img_tam, nesneler, modeller, cizici_url, sapka_veri, mod="gunduz", toh
                 continue
             I.ampul(x, y + I.r0 * olc * 0.8, renkler[i % len(renkler)], olc, rnd.uniform(0.8, 1.0), derin=d_kenar)
 
-    for x1, y1, x2, y2, u, aci in kenarlar(img, kosegen * 0.04):
+    for x1, y1, x2, y2, u, aci in kenarlar_hizli(img, kosegen * 0.04):
         ham = noktalar(x1, y1, x2, y2, adim0 * 0.5)
         if not uygun(ham, izin):
             continue
