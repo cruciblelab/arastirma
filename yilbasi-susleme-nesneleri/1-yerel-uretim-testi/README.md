@@ -48,6 +48,10 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T34 | Birleştirme v4.0 (`prototip/birlestir.py`): gerçek nesneler, karartma yok | Otobüs çatısında çelenk gerçekçi, şapka gerçekçi ama küçük ve havada. BAŞARISIZ: kar şeritleri dikey yüzeylerde dikdörtgen yama; hediye kutuları havada uçtu (zemin bilinmiyor); kaldırımda tek ampul |
 | T35 | v4.1: hediye otomatik yok (uygulamada dokunarak), kar yalnız çelenkli üst kenarda ve uçları yumuşak, ampuller büyük/sık/sarkık, şapka büyük ve alna oturuyor | Şapka başa oturdu; binadaki sarkık ampul zincirleri kafe ışığı gibi doğal. Dikey kenarlarda üst üste ampul sütunları yapay; kar hiç konmadı (uygun kenar kalmadı) |
 | T36 | v4.2: dikeye yakın (≥55°) kenarlara ampul yok | Yapay sütunlar gitti. Kalan: süs seyrek; otobüs eteğinde zemine yakın zincir; ikinci adam yine şapkasız (poz modeli bulamıyor); kar yok |
+| T37 | Kullanıcı geri bildirimi (v4.2) + 4 gerçek fotoğraf (gemi dışı/içi) | "Süs aşırı seyrek, coşku yok; şapka elle yapıştırılmış gibi." Kullanıcı fotoğrafları depoya konmadı, yalnız sonuç notları |
+| T38 | v5 (`prototip/birlestir5.py`): kenar birleştirme, yoğun peri ışıkları, çapraz çizgilere renkli donanma ışıkları, dikeylere sarmal ışık, çelenk, yağan kar; gündüz + akşam modu | İlk sürüm: coşku geldi ama parıltılar beyaz şeritlere dönüştü, sarmal düz çizgi gibi, akşam modu puslu. Düzeltme: parıltı yarıçapı ve geniş hale düşürüldü, sarmal genliği ~2 kat, akşam = pozlama ×0,62 + hafif mavi ton |
+| T39 | Gemi bölgesi (DeepLab "boat") | İlk hâlde su yansımasına ve pencere çerçevesine ışık kondu. Düzeltme: en büyük gemi bileşeni; su çizgisinin altı kapalı; geminin kolonlarında gökyüzü yalnız çapraz/dikey (halat, direk) için açık; yatay süs ve çelenk yalnız gövdede (gökyüzü teline çelenk asılıyordu). Sonuç: pencere ve vapur fotoğraflarında halatlarda donanma ışıkları, güvertelerde çelenk + peri ışıkları; deniz/gök temiz |
+| T40 | 3B şapka yüz duruşuyla | Yüz noktaları (MediaPipe Face Landmarker) ile yaw/pitch/roll; Idol şapkası tam o açıdan WebGL'de çizilip ışık, renk tonu, netlik ve tanecik yüze uyduruldu, alına gölge. Küçük yüzler için poz modeliyle baş bulunup kırpılıp büyütülerek yüz modeli çalıştırıldı (38 px yüz bulundu). İlk deneme küçük ve sağa kaymış, saçın üstünde duruyordu; saç bölütleme ile baş genişliği ve merkezi ölçülünce şapka saçı sarıp alna oturdu |
 
 ## Yöntem
 
@@ -139,3 +143,11 @@ v4.2 (solda orijinal, sağda süslenmiş):
 ![Bina v4.2](birlestirme/bina_v42.jpg)
 
 v4.0 hataları için: [sokak](birlestirme/sokak_v40.jpg), [bina](birlestirme/bina_v40.jpg).
+
+v5 (solda gündüz, sağda akşam modu):
+
+![Sokak v5](birlestirme/sokak_v5.jpg)
+
+Şapka öncesi/sonrası (yakın): ![Şapka v5](birlestirme/sokak_v5_sapka_yakin.jpg)
+
+Kullanıcının gemi fotoğraflarıyla yapılan testlerin görselleri gizlilik için depoya konmadı.

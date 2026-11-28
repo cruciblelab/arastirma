@@ -59,3 +59,9 @@ Oyma: `python oyma_3b.py <cikti> 30:20:a.png 90:-10:b.png 150:20:c.png 210:-10:d
 
 Space ZeroGPU ile çalışır (nesne başına 15-19 sn). Anonim kota paylaşılan IP'de çabuk doldu; hesap kotası için `speridlabs-idol.hf.space` isteklerine Hugging Face okuma anahtarı eklendi (anahtar depoda ya da kodda yok).
 Çalıştırma: `python idol_calistir.py <cikti> <gorsel.png> ...`. Görüntü: `python splat_ciz.py <model.ply> <onek> -y` (Idol çıktısında yukarı ekseni -y). Gerekli paketler: `gradio_client`, `plyfile`, `numpy`, `Pillow`.
+
+## Birleştirme v5 modelleri (MediaPipe, Apache 2.0)
+
+`storage.googleapis.com/mediapipe-models/` altından: `image_segmenter/deeplab_v3` (gemi/insan), `pose_landmarker/pose_landmarker_lite` (baş bulma), `face_landmarker/face_landmarker` (yüz duruşu), `image_segmenter/hair_segmenter` (saç). Klasörde `bolut.tflite`, `poz.task`, `yuz_noktalari.task`, `sac.tflite` adlarıyla.
+Çalıştırma: `splat_gorsel/` klasöründen `python -m http.server 8765` açıkken
+`python birlestir5.py <nesneler> <modeller> http://127.0.0.1:8765/cizici.html 10_sapka_45_v2.bin <foto.jpg> <cikis_onek>` (gündüz ve akşam iki çıktı).
