@@ -19,3 +19,23 @@ SD_CLI=$PWD/build/bin/sd-cli MODELLER=/modellerin/yolu ../uretim/uret.sh
 ```
 
 Test makinesi: 4 çekirdek Intel Xeon 2,1 GHz (AVX-512), 15 GB RAM, GPU yok. Derleme `GGML_NATIVE=ON`.
+
+## 3B (TripoSR)
+
+| Parça | Kaynak | Lisans |
+|---|---|---|
+| Kod | [VAST-AI-Research/TripoSR](https://github.com/VAST-AI-Research/TripoSR) commit `107cefdc244c39106fa830359024f6a2f1c78871` | MIT |
+| Ağırlıklar | [stabilityai/TripoSR](https://huggingface.co/stabilityai/TripoSR) (`model.ckpt`, 1,6 GB) | MIT |
+
+Python 3.11 sanal ortamı; `torch==2.5.1` (CPU), `transformers==4.35.0`, `omegaconf`, `einops`, `trimesh`, `PyMCubes`.
+Tek değişiklik: `tsr/models/isosurface.py` içinde `torchmcubes` (derleme gerektirir) yerine PyMCubes:
+
+```python
+import mcubes
+def marching_cubes(level, threshold):
+    v, f = mcubes.marching_cubes(level.cpu().numpy(), threshold)
+    v = v[:, [2, 1, 0]]  # torchmcubes köşe sırasına çevir
+    return torch.from_numpy(np.ascontiguousarray(v, dtype=np.float32)), torch.from_numpy(f.astype(np.int64))
+```
+
+Çalıştırma: `python uc_boyut.py <TripoSR_klasoru> <seffaf.png> <cikti_klasoru>`.

@@ -24,6 +24,8 @@ YONTEM = {
     "06_cam_celengi": "rembg",
     "07_kar_seridi": "lacivert",
     "08_sapka_yan": "rembg",
+    "09_sapka_yan_v2": "rembg",
+    "10_sapka_45_v2": "rembg",
 }
 
 

@@ -29,10 +29,13 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T15 | Arka plan silme: rembg isnet-general-use (+ alpha matting) | Ampul, süs topu, hediye temiz. BAŞARISIZ: şapka ponponları kayboldu ya da gri hayalet oldu (beyaz kürk beyaz zeminde); çelengin çoğu yarı saydam kaldı |
 | T16 | Arka plan silme: BiRefNet (birefnet-general) | 8/8 temiz: ponponlar ve çelengin tamamı korundu, gölge kalmadı. ~4 GB bellek; art arda çalıştırınca bellek taştı, her nesne ayrı süreçte kesilince sorun çözüldü. Beyaza uzaklık renk anahtarı çelengi korudu ama gölgeyi gri hale olarak bıraktı |
 | T17 | Kar: lacivert renk anahtarı + koyu-gri piksel silme | Pervaz silindi. Küçük kusur: üst kenarda çok ince soluk çizgi |
+| T18 | 09 şapka, farklı tohum (21) + açık açı tarifi ("kamera tam 90° yanda") | 832 sn. KISMEN BAŞARILI: ilk üçünden açıkça farklı (dik duruş, yatay kürk bant, ponpon sağda) ama kesin yan profil değil |
+| T19 | 10 şapka, tohum 42 + "45° döndürülmüş" | 654 sn. BAŞARILI: dik, ponpon solda, kürk bant hafif yukarıdan oval. Elde artık 3 ayrı duruş var; yatay aynalama ters yönü bedavaya verir |
+| T20 | 3B: TripoSR (MIT), önden şapkadan, CPU | 96 sn toplam (3B kod 7 sn, 16 görüntü 80 sn, mesh 5 sn; 39 bin köşe). Kaynak açının ±45°'sinde kabul edilebilir; yan ve arkada kürk bant kayboluyor, doku bulanık ve lekeli, görüntü 256 px. Sonuç: tek görselden 3B, görmediği tarafı uydurur. Bu kalitede yan açı için 2B üretim (T18-T19) daha iyi |
 
 ## Yöntem
 
-Çalıştırıcı ve modeller: [uretim/KURULUM.md](uretim/KURULUM.md). İstemler: [uretim/istemler.tsv](uretim/istemler.tsv). Sabit ayarlar: 8 adım, cfg 1.0, tohum 7. Işık ampulü siyah zeminde üretilir (fotoğrafa ekran karışımıyla eklenince siyah kaybolur); kar lacivert, diğerleri beyaz zeminde üretilir ve arka planı silinir.
+Çalıştırıcı ve modeller: [uretim/KURULUM.md](uretim/KURULUM.md). İstemler: [uretim/istemler.tsv](uretim/istemler.tsv). Sabit ayarlar: 8 adım, cfg 1.0; tohum `istemler.tsv`de (ilk 8 nesne 7). 3B: [uretim/uc_boyut.py](uretim/uc_boyut.py) (TripoSR; torchmcubes yerine PyMCubes kullanılır, bkz. KURULUM). Işık ampulü siyah zeminde üretilir (fotoğrafa ekran karışımıyla eklenince siyah kaybolur); kar lacivert, diğerleri beyaz zeminde üretilir ve arka planı silinir.
 
 ## Nesneler
 
@@ -48,3 +51,15 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | Çam çelengi şeridi | [ham](nesneler/ham/06_cam_celengi.png) | [şeffaf](nesneler/seffaf/06_cam_celengi.png) |
 | Kar şeridi | [ham](nesneler/ham/07_kar_seridi.png) | [şeffaf](nesneler/seffaf/07_kar_seridi.png) |
 | Noel şapkası (yandan) | [ham](nesneler/ham/08_sapka_yan.png) | [şeffaf](nesneler/seffaf/08_sapka_yan.png) |
+| Noel şapkası (dik, ponpon sağda) | [ham](nesneler/ham/09_sapka_yan_v2.png) | [şeffaf](nesneler/seffaf/09_sapka_yan_v2.png) |
+| Noel şapkası (dik, ponpon solda) | [ham](nesneler/ham/10_sapka_45_v2.png) | [şeffaf](nesneler/seffaf/10_sapka_45_v2.png) |
+
+## 3B testi
+
+Önden şapkadan TripoSR ile kurulan model, 8 açıdan (45° aralık) göz hizasında ve 25° yukarıdan:
+
+![3B şapka göz hizası](uc-boyut/04_sapka_on_acilar_y0.png)
+
+![3B şapka 25° yukarıdan](uc-boyut/04_sapka_on_acilar_y25.png)
+
+Model dosyası: [uc-boyut/04_sapka_on.glb](uc-boyut/04_sapka_on.glb) (renkli köşeli mesh).
