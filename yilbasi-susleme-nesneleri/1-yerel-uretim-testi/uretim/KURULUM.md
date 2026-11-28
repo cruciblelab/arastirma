@@ -65,3 +65,9 @@ Space ZeroGPU ile çalışır (nesne başına 15-19 sn). Anonim kota paylaşıla
 `storage.googleapis.com/mediapipe-models/` altından: `image_segmenter/deeplab_v3` (gemi/insan), `pose_landmarker/pose_landmarker_lite` (baş bulma), `face_landmarker/face_landmarker` (yüz duruşu), `image_segmenter/hair_segmenter` (saç). Klasörde `bolut.tflite`, `poz.task`, `yuz_noktalari.task`, `sac.tflite` adlarıyla.
 Çalıştırma: `splat_gorsel/` klasöründen `python -m http.server 8765` açıkken
 `python birlestir5.py <nesneler> <modeller> http://127.0.0.1:8765/cizici.html 10_sapka_45_v2.bin <foto.jpg> <cikis_onek>` (gündüz ve akşam iki çıktı).
+
+## v6: derinlik ve yapay zekâ uyumlaması
+
+- Derinlik: [onnx-community/depth-anything-v2-small](https://huggingface.co/onnx-community/depth-anything-v2-small) `onnx/model.onnx` (Apache 2.0) -> `modeller/derinlik.onnx`; `onnxruntime` ile CPU'da.
+- Uyumlama: Space [prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast](https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast), ek `Anything2Real`, 4 adım. Taban model Qwen-Image-Edit-2511 Apache 2.0; Space ve ekin (LoRA) lisansı ticari kullanımdan önce ayrıca doğrulanmalı. Hesap kotası için Space adresine Hugging Face anahtarı ağ katmanında eklendi.
+- Çalıştırma: `python birlestir6.py <nesneler> <modeller> <cizici_url> 10_sapka_45_v2.bin <foto> <onek> [--uyumla]`; hibrit için `maskeli_birlestir(orijinal, gunduz, hedef, yz, cikis)`.
