@@ -57,6 +57,8 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T43 | Yapay zekâ uyumlaması, resmî Qwen-Image-Edit-2511 Space | Her istekte 360 sn GPU istiyor, ücretsiz hesap sınırını aşıyor; adım/çözünürlük düşürmek değiştirmiyor. Kullanılamadı |
 | T44 | Qwen-Image-Edit-2511 + Lightning + Anything2Real (Space prithivMLmods/...-LoRAs-Fast), 4 adım | ~5 sn. İç mekân: en doğal sonuç (ışıklı çelenkler kapı çerçevesinde, ışık duvara vuruyor). Pencere: BAŞARISIZ, istenmemiş çelenk ve kar ekledi, camda anlamsız yazı uydurdu, gemi adını bozdu, kadrajı değiştirdi. Model kontrolü elden alıyor |
 | T45 | Hibrit: yapay zekâ sonucu yalnız süs bölgesinde + ECC hizalama + güvenlik eşiği | Hizalamasız hâlde çift görüntü (hayalet). ECC ile iç mekân hizalandı (benzerlik yeterli), yazılar ve süssüz alanlar korundu. Pencere fotoğrafında benzerlik 0,71: güvenlik kuralı yapay zekâ sonucunu reddedip v6'yı bıraktı |
+| T46 | Kullanıcı isteği: saf yapay zekâ bizim nesnelerimizi aynen kullansın, her seferinde baştan değişmesin. Kullanıcı yapay zekânın pencere çerçevesine çelenk asmasını beğendi (ileride: pencere + gemi ayrı algılansın) | Not edildi |
+| T47 | v7 (`prototip/yz_susle.py`): Qwen-Image-Edit-2511 çoklu görsel, görsel 1 = fotoğraf, görsel 2 = nesne referans tablosu ([nesneler/referans_tablosu.png](nesneler/referans_tablosu.png)), sabit tohum | 11 sn. Nesne tutarlılığı ÇÖZÜLDÜ: bizim çelenk (kozalak, yemiş), Edison ampul zinciri ve şapka aynen kullanıldı. Ama sahneyi baştan kurdu: pencere çerçevesi yerine korkuluk, olmayan iki insan (istemdeki "insan varsa şapka tak" + tablodaki şapka yüzünden), gemi adı bozuldu. Ücretsiz ZeroGPU kotası 3. istekte bitti (Space "xlarge" GPU); tekrarlanabilirlik testi yapılamadı |
 
 ## Yöntem
 
