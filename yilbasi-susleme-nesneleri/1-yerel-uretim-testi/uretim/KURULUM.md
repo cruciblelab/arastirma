@@ -39,3 +39,14 @@ def marching_cubes(level, threshold):
 ```
 
 Çalıştırma: `python uc_boyut.py <TripoSR_klasoru> <seffaf.png> <cikti_klasoru>`.
+
+## Çok açılı üretim (Zero123++ v1.2)
+
+| Parça | Kaynak | Lisans |
+|---|---|---|
+| Boru hattı kodu | [sudo-ai/zero123plus-pipeline](https://huggingface.co/sudo-ai/zero123plus-pipeline) `pipeline.py` (okundu: ağ/sistem çağrısı yok) | Apache 2.0 |
+| Ağırlıklar | [sudo-ai/zero123plus-v1.2](https://huggingface.co/sudo-ai/zero123plus-v1.2) | Model sayfasında belirtilmemiş; ticari olmayan (CC BY-NC) olabilir, ticari kullanımdan önce doğrulanmalı |
+
+Python 3.11 sanal ortamı: `torch==2.5.1` + `torchvision==0.20.1` (CPU), `diffusers==0.20.2`, `transformers==4.35.0`, `huggingface_hub==0.17.3` (tokenizers 0.14 sınırı).
+Çalıştırma: `python coklu_aci.py <pipeline.py_klasoru> <seffaf.png> <cikti> 36`. Gri zemini silmek: `python gri_kes.py <görüntüler>`.
+Oyma: `python oyma_3b.py <cikti> 30:20:a.png 90:-10:b.png 150:20:c.png 210:-10:d.png 270:20:e.png 330:-10:f.png`.

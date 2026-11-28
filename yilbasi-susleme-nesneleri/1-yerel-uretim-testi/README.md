@@ -35,6 +35,10 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T21 | Silüetten oyma kodu (`uretim/oyma_3b.py`), bilinen sentetik şekille doğrulama | İlk sürümde hata: her görünüş kendi kütle merkezine ortalanınca dönme ekseni kaydı. Düzeltme: görünüşlerin yatay kayması, oyulan hacmi en büyük yapacak şekilde aranıyor. Sonra ön/yan/arka kaynakla örtüştü. Yöntem sınırı: 4 açıda yuvarlak gövde 45°'de köşeli çıkıyor (silindir ile kare prizmanın silüetleri aynı); yuvarlak nesneler için 6-8 açı gerekli. 90°/270° etiketleri yer değiştirince hacim değişmiyor: hangi yanın hangisi olduğu silüetten anlaşılamaz, etiket doğru verilmeli |
 | T22 | Şapka dönüş tablosu (tek görselde 4 açı, 1024×384) | 1002 sn. Stil tutarlı (aynı kadife, kürk, ponpon) ama gerçek dönüş değil: ponpon 3 görünüşte de sağda, ilk şapka kadrajdan taşmış. 3B için kullanılamaz |
 | T23 | Hediye dönüş tablosu + oyma | Stil tutarlı ama 4 görünüş de çapraz köşe açısı. Oyma: kutu tanınıyor ama sekizgen (yanlış açı etiketi) ve doku çizgili/lekeli, kurdele 45°'de çift. Sonuç: oyma doğru çalışıyor, çıktı girdi kadar iyi; tutarlı ve doğru açılı görünüş üretimi (Zero123++ gibi çok açılı model) gerekli |
+| T24 | Oyma koduna yükseklik açısı + dikey hizalama; sentetik şekil 6 açıdan (Zero123++ açıları) | Gövde artık yuvarlak (4 açıdaki köşelilik gitti); kol ve küre doğru tarafta. Kalan sınır: ince kolun derinliği tam oyulamıyor, hafif eğiklik |
+| T25 | Zero123++ v1.2 (CPU, 36 adım), yatık şapkadan 6 açı | 630 sn üretim (adım ~16 sn; tahmin 30-60 dk idi). Stil tutarlı ama bazı görünüşlerde 2-3 ponpon; şapka sönük. Oyma: topak şekil, beyaz lekeler; TripoSR'den kötü |
+| T26 | Zero123++, dik şapkadan (10) 6 açı | 695 sn. BAŞARILI: tek ponpon, dönüşle mantıklı yer değiştiriyor, kürk bant her açıda tam halka. Ders: model dik, ortalanmış nesneyle iyi çalışıyor |
+| T27 | T26'nın 6 görünüşünden oyma | Şekil tanınır şapka; renk kötü: kırmızı kürke taşıyor, yamalı ve pikselli (128 ızgara, birkaç piksel hizalama hatası, tek görünüşten renk). SONUÇ: fotoğraf modu için 3B gereksiz; Zero123++'ın 6 görünüşü + orijinal = aynı şapkanın 7 açısı, kafa açısına en yakını seçilir. 3B yalnız canlı AR için; orada GPU'lu yeniden kurma (ör. InstantMesh) gerekli |
 
 ## Yöntem
 
@@ -74,3 +78,15 @@ Silüetten oyma doğrulaması (üst: bilinen şeklin 4 görünüşü; alt: oyulm
 Hediye dönüş tablosundan oyulmuş model, 25° yukarıdan 8 açı:
 
 ![Hediye oyma](uc-boyut/hediye_oyma_acilar_y25.png)
+
+## Çok açılı üretim (Zero123++)
+
+Dik şapkadan üretilen 6 tutarlı açı (soldan sağa, yukarıdan aşağı: 30°, 90°, 150°, 210°, 270°, 330°):
+
+![Zero123++ dik şapka](coklu-aci/sapka_dik/izgara.png)
+
+Bu 6 görünüşten oyulan model, göz hizasında 8 açı:
+
+![Dik şapka oyma](coklu-aci/sapka_dik/oyma_acilar_y0.png)
+
+Karşılaştırma için yatık şapka (çoğalan ponponlar): [ızgara](coklu-aci/sapka_yatik/izgara.png), [oyma](coklu-aci/sapka_yatik/oyma_acilar_y0.png). 6 açılı sentetik doğrulama: [uc-boyut/oyma_dogrulama6.png](uc-boyut/oyma_dogrulama6.png) (üst: gerçek, alt: oyulan; 0°, 45°, 90°, 180°).
