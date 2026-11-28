@@ -45,6 +45,9 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T31 | Idol splat'leri gerçek görüntüleyicide (SuperSplat, telefonda Chrome) | Kullanıcı 2 dosyayı açtı. Şapka ve kutu her açıdan gerçekçi: kadife, kürk, fiyonk hacimli; kutunun görülmeyen altında kurdele doğru biçimde çaprazlanıyor, şapkanın ağzı açık ve içi kırmızı. Kusurlar küçük: kadifede kaynaktan gelen koyu lekeler, alttan yassı ponpon, yakında kurdelede koyu noktacıklar ("tepeden incelen fiyonk" iddiası T32'de yanlış çıktı). Kullanıcı yorumu: kadifedeki koyu lekeler doğallık veriyor, kalsın. Bizim `splat_ciz.py` görüntülerindeki benek ve sızmaların çoğu çizicinin kusuruymuş. SONUÇ: Idol çıktısı uygulamada kullanılabilir kalitede |
 | T32 | Düzeltme: "tepeden fiyonk inceliyor" iddiası | Kullanıcı karşılaştırma istedi. Kutu tam tepeden ve tam alttan çizildi: tepeden fiyonk dolgun, 4 halka tam. "İnce" sanılan ekran görüntüleri kutunun ALT yüzüymüş (kurdele çaprazı, kenardan arkadaki fiyonğun ucu görünüyor). İddia yanlıştı; kutuda bu kusur yok. Ders: tek ekran görüntüsünden yön çıkarmadan önce bilinen eksenle karşılaştırma yapılmalı |
 | T33 | Gerçek splat çizicisi: kendi WebGL2 kodumuz (`uretim/splat_gorsel/`), ekransız Chromium (SwiftShader) | EWA izdüşümü + uzaktan yakına saydamlık birleştirme. Benekler kayboldu, SuperSplat kalitesi; kare başına ~2,3 sn. 4 nesne × 24 açı (15°) × 2 yükseklik (0°, 20°) = 192 şeffaf görsel, 7,5 dk. Her nesne bütün açılarda ortak kutuyla kırpıldı (aynı ölçek/konum), WebP (saydam, Android'de doğrudan): toplam 9,5 MB |
+| T34 | Birleştirme v4.0 (`prototip/birlestir.py`): gerçek nesneler, karartma yok | Otobüs çatısında çelenk gerçekçi, şapka gerçekçi ama küçük ve havada. BAŞARISIZ: kar şeritleri dikey yüzeylerde dikdörtgen yama; hediye kutuları havada uçtu (zemin bilinmiyor); kaldırımda tek ampul |
+| T35 | v4.1: hediye otomatik yok (uygulamada dokunarak), kar yalnız çelenkli üst kenarda ve uçları yumuşak, ampuller büyük/sık/sarkık, şapka büyük ve alna oturuyor | Şapka başa oturdu; binadaki sarkık ampul zincirleri kafe ışığı gibi doğal. Dikey kenarlarda üst üste ampul sütunları yapay; kar hiç konmadı (uygun kenar kalmadı) |
+| T36 | v4.2: dikeye yakın (≥55°) kenarlara ampul yok | Yapay sütunlar gitti. Kalan: süs seyrek; otobüs eteğinde zemine yakın zincir; ikinci adam yine şapkasız (poz modeli bulamıyor); kar yok |
 
 ## Yöntem
 
@@ -126,3 +129,13 @@ T32 kontrolü: [ekran görüntüsü karşılaştırması](idol/supersplat_fiyonk
 ![Hediye kutusu](nesneler/acilar/03_hediye_tablo.jpg)
 
 Diğerleri: [yatık şapka](nesneler/acilar/04_sapka_on_tablo.jpg), [dik şapka 09](nesneler/acilar/09_sapka_yan_v2_tablo.jpg).
+
+## Birleştirme (fotoğraf üzerinde)
+
+v4.2 (solda orijinal, sağda süslenmiş):
+
+![Sokak v4.2](birlestirme/sokak_v42.jpg)
+
+![Bina v4.2](birlestirme/bina_v42.jpg)
+
+v4.0 hataları için: [sokak](birlestirme/sokak_v40.jpg), [bina](birlestirme/bina_v40.jpg).
