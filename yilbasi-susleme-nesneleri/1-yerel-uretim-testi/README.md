@@ -32,6 +32,9 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 | T18 | 09 şapka, farklı tohum (21) + açık açı tarifi ("kamera tam 90° yanda") | 832 sn. KISMEN BAŞARILI: ilk üçünden açıkça farklı (dik duruş, yatay kürk bant, ponpon sağda) ama kesin yan profil değil |
 | T19 | 10 şapka, tohum 42 + "45° döndürülmüş" | 654 sn. BAŞARILI: dik, ponpon solda, kürk bant hafif yukarıdan oval. Elde artık 3 ayrı duruş var; yatay aynalama ters yönü bedavaya verir |
 | T20 | 3B: TripoSR (MIT), önden şapkadan, CPU | 96 sn toplam (3B kod 7 sn, 16 görüntü 80 sn, mesh 5 sn; 39 bin köşe). Kaynak açının ±45°'sinde kabul edilebilir; yan ve arkada kürk bant kayboluyor, doku bulanık ve lekeli, görüntü 256 px. Sonuç: tek görselden 3B, görmediği tarafı uydurur. Bu kalitede yan açı için 2B üretim (T18-T19) daha iyi |
+| T21 | Silüetten oyma kodu (`uretim/oyma_3b.py`), bilinen sentetik şekille doğrulama | İlk sürümde hata: her görünüş kendi kütle merkezine ortalanınca dönme ekseni kaydı. Düzeltme: görünüşlerin yatay kayması, oyulan hacmi en büyük yapacak şekilde aranıyor. Sonra ön/yan/arka kaynakla örtüştü. Yöntem sınırı: 4 açıda yuvarlak gövde 45°'de köşeli çıkıyor (silindir ile kare prizmanın silüetleri aynı); yuvarlak nesneler için 6-8 açı gerekli. 90°/270° etiketleri yer değiştirince hacim değişmiyor: hangi yanın hangisi olduğu silüetten anlaşılamaz, etiket doğru verilmeli |
+| T22 | Şapka dönüş tablosu (tek görselde 4 açı, 1024×384) | 1002 sn. Stil tutarlı (aynı kadife, kürk, ponpon) ama gerçek dönüş değil: ponpon 3 görünüşte de sağda, ilk şapka kadrajdan taşmış. 3B için kullanılamaz |
+| T23 | Hediye dönüş tablosu + oyma | Stil tutarlı ama 4 görünüş de çapraz köşe açısı. Oyma: kutu tanınıyor ama sekizgen (yanlış açı etiketi) ve doku çizgili/lekeli, kurdele 45°'de çift. Sonuç: oyma doğru çalışıyor, çıktı girdi kadar iyi; tutarlı ve doğru açılı görünüş üretimi (Zero123++ gibi çok açılı model) gerekli |
 
 ## Yöntem
 
@@ -63,3 +66,11 @@ Fotoğrafı geometriyle süsleyen uygulama için gerçekçi, şeffaf arka planl�
 ![3B şapka 25° yukarıdan](uc-boyut/04_sapka_on_acilar_y25.png)
 
 Model dosyası: [uc-boyut/04_sapka_on.glb](uc-boyut/04_sapka_on.glb) (renkli köşeli mesh).
+
+Silüetten oyma doğrulaması (üst: bilinen şeklin 4 görünüşü; alt: oyulmuş modelden 0°, 90°, 180°, 270° ve 45°):
+
+![Oyma doğrulama](uc-boyut/oyma_dogrulama.png)
+
+Hediye dönüş tablosundan oyulmuş model, 25° yukarıdan 8 açı:
+
+![Hediye oyma](uc-boyut/hediye_oyma_acilar_y25.png)
