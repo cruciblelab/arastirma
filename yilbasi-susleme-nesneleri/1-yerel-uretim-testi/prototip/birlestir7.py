@@ -32,6 +32,8 @@ TONLAR = [(1.0, 0.35, 0.3), (0.45, 1.0, 0.5), (1.0, 0.8, 0.35), (0.45, 0.65, 1.0
 
 
 SS = 3          # süsler 3 kat büyük çizilip küçültülür (kenar yumuşatma)
+ASKI = "seffaf"  # askı türü: "seffaf" (yapışkanlı plastik), "metal" (pirinç kanca), "nokta" (eski siyah nokta)
+ASKI_BOY = {"seffaf": 0.85, "metal": 0.75}   # askı yüksekliği / ampul boyu
 
 
 def bulaniklik_tahmin(gri, maske=None):
@@ -82,6 +84,12 @@ class Zincirler:
         self.sizma_w = np.zeros((self.h, self.w), np.float32)
         self.ampul = ampul_rgba.crop(ampul_rgba.getbbox())
         self.cache = {}
+        self.aski = None
+        if ASKI in ASKI_BOY:
+            import json
+            klasor = Path(__file__).resolve().parent.parent / "nesneler" / "seffaf"
+            self.aski = (Image.open(klasor / f"aski_{ASKI}.png").convert("RGBA"),
+                         json.loads((klasor / "aski_noktalari.json").read_text())[f"aski_{ASKI}"])
 
     def _ampul(self, boy, ton, aci):
         """boy: büyük tuvaldeki piksel boyu."""
@@ -101,8 +109,14 @@ class Zincirler:
         d.line([(float(x) * SS, float(y) * SS) for x, y in pts], fill=(26, 34, 26, 235),
                width=max(2, int(round(kalinlik * SS))), joint="curve")
 
-    def kanca(self, x, y, kalinlik, golge):
-        """Askı noktası: küçük koyu kelepçe."""
+    def kanca(self, x, y, kalinlik, golge, boy=None):
+        """Askı noktası. Tasarlanmış askı görseli varsa kablonun oturduğu nokta (x, y)'ye gelecek şekilde konur."""
+        if self.aski is not None and boy:
+            im, (nx, ny) = self.aski
+            yuk = max(4, boy * ASKI_BOY[ASKI] * SS)
+            a = im.resize((max(1, int(yuk * im.width / im.height)), int(yuk)), Image.LANCZOS)
+            self.kat[golge][0].alpha_composite(a, (int(x * SS - nx * a.width), int(y * SS - ny * a.height)))
+            return
         from PIL import ImageDraw
         r = max(1.2, kalinlik * 1.4) * SS
         ImageDraw.Draw(self.kat[golge][0]).ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r * 1.2], fill=(22, 26, 22, 245))
@@ -162,7 +176,7 @@ class Zincirler:
         tum = [tuple(p) for p in arr]
         self.kablo_ciz(tum, kalinlik, golge)
         for ax, ay in askilar:
-            self.kanca(ax, ay, kalinlik, golge)
+            self.kanca(ax, ay, kalinlik, golge, boy)
         yay = np.concatenate([[0], np.cumsum(np.hypot(np.diff(arr[:, 0]), np.diff(arr[:, 1])))])
         for i, s in enumerate(np.arange(adim * 0.5, yay[-1], adim)):
             j = min(max(int(np.searchsorted(yay, s)), 1), len(tum) - 1)
@@ -328,6 +342,9 @@ def susle(img_tam, nesneler, modeller, cizici_url, sapka_veri, mod="gunduz", toh
 if __name__ == "__main__":
     nesneler, modeller, url, veri, giris, onek = (Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3],
                                                  sys.argv[4], sys.argv[5], sys.argv[6])
+    for arg in sys.argv[7:]:
+        if arg.startswith("--aski="):
+            ASKI = arg.split("=", 1)[1]
     img = cv2.imread(giris)
     for mod in ("gunduz", "aksam"):
         sonuc, say = susle(img, nesneler, modeller, url, veri, mod)
