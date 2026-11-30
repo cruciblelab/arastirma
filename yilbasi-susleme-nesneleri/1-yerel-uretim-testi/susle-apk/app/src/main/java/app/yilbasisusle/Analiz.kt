@@ -12,6 +12,7 @@ import com.google.mediapipe.tasks.core.Delegate
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker
 import com.google.mediapipe.tasks.vision.imagesegmenter.ImageSegmenter
+import com.google.mediapipe.tasks.vision.imagesegmenter.ImageSegmenterResult
 import org.opencv.android.Utils
 import org.opencv.core.CvType
 import org.opencv.core.Mat
@@ -50,7 +51,6 @@ class Analiz(private val ctx: Context) {
             OrtSession.SessionOptions().apply { setIntraOpNumThreads(4) })
     }
     private var zaman = 0L
-    private var bolutGpu = true
     private val bolutleyici: ImageSegmenter by lazy { bolutleyiciKur(true) }
     private var bolutCpu: ImageSegmenter? = null
     private val yuzBulucu: FaceLandmarker by lazy {
@@ -86,7 +86,7 @@ class Analiz(private val ctx: Context) {
         val kenarlar = Geometri.kenarlariBirlestir(parcalar, kos * 0.06f)
         val t4 = System.currentTimeMillis()
         return AnalizSonucu(w, h, d, k, yz, kenarlar, gri,
-            "derinlik ${t1 - t0} · bölütleme ${t2 - t1} · yüz ${t3 - t2} · kenar ${t4 - t3} ms")
+            "derinlik ${t1 - t0} · bölütleme ($bolutYolu) ${t2 - t1} · yüz ${t3 - t2} · kenar ${t4 - t3} ms")
     }
 
     private fun derinlik(bmp: Bitmap): FloatArray {
@@ -117,29 +117,51 @@ class Analiz(private val ctx: Context) {
         return sonuc
     }
 
+    /** Hangi bölütleme yolunun çalıştığı (durum satırında gösterilir). */
+    var bolutYolu = "?"
+        private set
+    private var bolutCpuVideo: ImageSegmenter? = null
+
+    /**
+     * MediaPipe, grafik sonuç üretmezse hata fırlatmadan null döndürüyor (telefonda GPU-VIDEO yolunda görüldü).
+     * Sırayla denenir: GPU-VIDEO -> CPU-IMAGE (Python prototipinin yolu) -> CPU-VIDEO -> bölütlemesiz.
+     * Çalışmayan yol bir daha denenmez.
+     */
     private fun bolutle(bmp: Bitmap): ByteArray {
         val mp = BitmapImageBuilder(bmp).build()
-        val sonuc = try {
-            if (!bolutGpu) throw IllegalStateException("gpu kapalı")
-            zaman += 33
-            bolutleyici.segmentForVideo(mp, zaman)
-        } catch (e: Throwable) {
-            bolutGpu = false
-            (bolutCpu ?: bolutleyiciKur(false).also { bolutCpu = it }).segment(mp)
+        val yollar = listOf<Pair<String, () -> ImageSegmenterResult?>>(
+            "GPU" to { zaman += 33; bolutleyici.segmentForVideo(mp, zaman) },
+            "CPU" to { (bolutCpu ?: bolutleyiciKur(false).also { bolutCpu = it }).segment(mp) },
+            "CPU-video" to {
+                zaman += 33
+                (bolutCpuVideo ?: ImageSegmenter.createFromOptions(ctx, ImageSegmenter.ImageSegmenterOptions.builder()
+                    .setBaseOptions(BaseOptions.builder().setModelAssetPath("bolut.tflite").setDelegate(Delegate.CPU).build())
+                    .setRunningMode(RunningMode.VIDEO).setOutputCategoryMask(true).setOutputConfidenceMasks(false).build())
+                    .also { bolutCpuVideo = it }).segmentForVideo(mp, zaman)
+            },
+        )
+        for ((ad, calis) in yollar) {
+            if (ad in bozukYollar) continue
+            val maske = try { calis()?.categoryMask()?.orElse(null) } catch (e: Throwable) { null }
+            if (maske == null) { bozukYollar.add(ad); continue }
+            bolutYolu = ad
+            val bb = ByteBufferExtractor.extract(maske)
+            val mw = maske.width; val mh = maske.height
+            val ham = ByteArray(mw * mh); bb.rewind(); bb.get(ham)
+            if (mw == bmp.width && mh == bmp.height) return ham
+            val m = Mat(mh, mw, CvType.CV_8U); m.put(0, 0, ham)
+            val r = Mat(); Imgproc.resize(m, r, Size(bmp.width.toDouble(), bmp.height.toDouble()), 0.0, 0.0, Imgproc.INTER_NEAREST)
+            return ByteArray(bmp.width * bmp.height).also { r.get(0, 0, it); m.release(); r.release() }
         }
-        val maske = sonuc.categoryMask().get()
-        val bb = ByteBufferExtractor.extract(maske)
-        val mw = maske.width; val mh = maske.height
-        val ham = ByteArray(mw * mh); bb.rewind(); bb.get(ham)
-        if (mw == bmp.width && mh == bmp.height) return ham
-        val m = Mat(mh, mw, CvType.CV_8U); m.put(0, 0, ham)
-        val r = Mat(); Imgproc.resize(m, r, Size(bmp.width.toDouble(), bmp.height.toDouble()), 0.0, 0.0, Imgproc.INTER_NEAREST)
-        return ByteArray(bmp.width * bmp.height).also { r.get(0, 0, it) }
+        bolutYolu = "yok"
+        return ByteArray(bmp.width * bmp.height)   // hepsi arka plan: gemi/insan ayrımı olmadan süsler
     }
+    private val bozukYollar = HashSet<String>()
 
     private fun yuzler(bmp: Bitmap): List<Yuz> {
         val w = bmp.width.toFloat(); val h = bmp.height.toFloat()
-        val s = yuzBulucu.detect(BitmapImageBuilder(bmp).build())
+        // MediaPipe sonuç üretmezse null dönebilir: yüz yokmuş gibi devam
+        val s = try { yuzBulucu.detect(BitmapImageBuilder(bmp).build()) } catch (e: Throwable) { null } ?: return emptyList()
         return s.faceLandmarks().map { lm ->
             fun x(i: Int) = lm[i].x() * w
             fun y(i: Int) = lm[i].y() * h
